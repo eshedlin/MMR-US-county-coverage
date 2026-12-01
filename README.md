@@ -4,7 +4,7 @@ English | [עברית](README.he.md)
 
 A data analysis project by Eshed Lin, epidemiologist. The question: what happened to the share of kindergartners with two doses of MMR vaccine, at county level, from 2019-20 to 2024-25? And what can, and cannot, be said about Connecticut, which repealed non-medical exemptions in 2021?
 
-The main value of the project is the working method, not only the finding: design decisions recorded before results, two rounds of independent peer review, and data and reasoning errors corrected before publication.
+The main value of the project is the working method, not only the finding: design decisions recorded before results, two rounds of independent AI-assisted review, each checked by re-running the numbers, and data and reasoning errors corrected before publication.
 
 ## Main findings
 
@@ -24,6 +24,12 @@ The main value of the project is the working method, not only the finding: desig
 ![Median change by year](out/fig_year_path.png)
 
 ![Median change by state](out/fig_by_state.png)
+
+## Related work
+
+The pattern here is not new. A state-level staggered difference-in-differences study found that total repeal of non-medical exemptions (California, New York, Maine, Connecticut) was associated with 2 to 4 points higher kindergarten coverage (Bald et al., 2025). The Johns Hopkins team that built this dataset noted that only those four states saw county-level increases (Dong et al., 2025). A medRxiv preprint, not yet peer reviewed, analysed Connecticut's 2021 repeal with interrupted time series and found coverage rising after the law (Benzaken et al., 2026). California's 2016 repeal has county-level difference-in-differences analyses (Nyathi et al., 2019; Richwine et al., 2019), and Maine's law has a school-level study of exemptions (Gromis & Faherty, 2026).
+
+What this project adds is not a new finding but a reproducible check on open county data: a comparability rule set before results, an explicit test for regression to the mean, and placebo comparisons. The Connecticut result is consistent with the preprint, from a different data source.
 
 ## Data
 
@@ -72,9 +78,17 @@ python make_figures.py out
 
 Bald, A., Gold, S., & Yang, Y. T. (2025). State repeal of nonmedical vaccine exemptions and kindergarten vaccination rates. *JAMA Pediatrics*. https://doi.org/10.1001/jamapediatrics.2025.4185
 
+Benzaken, C., Moniz Ganem, J., Araujo, B. L., Aparicio-Llorente, C., Oliva, I. O., Wats, A., Hijano, D. R., & Oliveira, C. (2026). *Impact of Connecticut's 2021 repeal of religious vaccine exemptions on kindergarten vaccine coverage* [Preprint]. medRxiv. https://doi.org/10.64898/2026.06.19.26356105
+
 Dong, E., Saiyed, S., Nearchou, A., Okura, Y., & Gardner, L. M. (2025). Trends in county-level MMR vaccination coverage in children in the United States. *JAMA*. https://doi.org/10.1001/jama.2025.8952
 
+Gromis, A., & Faherty, L. J. (2026). School-entry vaccine exemptions in Maine before and after public law 154, 2018-2023. *Vaccine*, 128103.
+
 Johns Hopkins University Center for Systems Science and Engineering. (2026). *MMR_data* [Data set]. GitHub. https://github.com/CSSEGISandData/MMR_data
+
+Nyathi, S., Karpel, H. C., Sainani, K. L., Maldonado, Y., Hotez, P. J., Bendavid, E., & Lo, N. C. (2019). The 2016 California policy to eliminate nonmedical vaccine exemptions and changes in vaccine coverage: An empirical policy analysis. *PLOS Medicine*, *16*(12), e1002994. https://doi.org/10.1371/journal.pmed.1002994
+
+Richwine, C. J., Dor, A., & Moghtaderi, A. (2019). *Do stricter immunization laws improve coverage? Evidence from the repeal of non-medical exemptions for school mandated vaccines* (NBER Working Paper No. 25847). National Bureau of Economic Research. https://doi.org/10.3386/w25847
 
 ## License
 
