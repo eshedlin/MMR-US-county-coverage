@@ -6,7 +6,7 @@
 
 פרויקט ניתוח נתונים של אשד לין, אפידמיולוג. השאלה: מה קרה לשיעור הילדים בגן חובה שקיבלו שתי מנות MMR, ברמת המחוז, מ-2019-20 ועד 2024-25? ומה אפשר ואי אפשר לומר על קונטיקט, שביטלה ב-2021 את הפטורים שאינם רפואיים?
 
-הערך המרכזי של הפרויקט הוא לא רק הממצא, אלא שיטת העבודה: החלטות שתועדו לפני התוצאות, שני סבבי ביקורת עמיתים בלתי תלויים, ותיקון של טעויות בנתונים ובמסקנות לפני פרסום.
+הערך המרכזי של הפרויקט הוא לא רק הממצא, אלא שיטת העבודה: החלטות שתועדו לפני התוצאות, שני סבבי ביקורת בלתי תלויים בעזרת סוכני AI, שכל אחד מהם נבדק בהרצה מחדש של המספרים, ותיקון של טעויות בנתונים ובמסקנות לפני פרסום.
 
 ## ממצאים עיקריים
 
@@ -26,6 +26,12 @@
 ![שינוי חציוני לפי שנה](out/fig_year_path.png)
 
 ![שינוי חציוני לפי מדינה](out/fig_by_state.png)
+
+## עבודות קודמות
+
+הדפוס כאן אינו חדש. מחקר ברמת המדינה, בשיטת הפרש-בהפרשים מדורג, מצא שביטול מלא של פטורים שלא מסיבה רפואית (קליפורניה, ניו יורק, מיין וקונטיקט) קשור לכיסוי גבוה ב-2 עד 4 נקודות בגן חובה (Bald et al., 2025). צוות ג'ונס הופקינס, שבנה את המאגר, ציין שרק בארבע המדינות האלה הכיסוי ברמת המחוז עלה (Dong et al., 2025). טיוטה ב-medRxiv, שעוד לא עברה ביקורת עמיתים, ניתחה את הביטול בקונטיקט ב-2021 בשיטת סדרות עתיות עם נקודת שבר, ומצאה עלייה בכיסוי אחרי החוק (Benzaken et al., 2026). על הביטול בקליפורניה ב-2016 יש ניתוחי הפרש-בהפרשים ברמת המחוז (Nyathi et al., 2019; Richwine et al., 2019), ועל החוק במיין יש מחקר על פטורים ברמת בית הספר (Gromis & Faherty, 2026).
+
+מה שהפרויקט מוסיף אינו ממצא חדש, אלא בדיקה ברת שחזור על נתוני מחוז פתוחים: כלל השוואה שנקבע לפני התוצאות, בדיקה מפורשת של רגרסיה לממוצע, והשוואות פלצבו. הממצא על קונטיקט מתיישב עם הטיוטה, ממקור נתונים אחר.
 
 ## הנתונים
 
@@ -80,9 +86,17 @@ python make_figures.py out
 
 Bald, A., Gold, S., & Yang, Y. T. (2025). State repeal of nonmedical vaccine exemptions and kindergarten vaccination rates. *JAMA Pediatrics*. https://doi.org/10.1001/jamapediatrics.2025.4185
 
+Benzaken, C., Moniz Ganem, J., Araujo, B. L., Aparicio-Llorente, C., Oliva, I. O., Wats, A., Hijano, D. R., & Oliveira, C. (2026). *Impact of Connecticut's 2021 repeal of religious vaccine exemptions on kindergarten vaccine coverage* [Preprint]. medRxiv. https://doi.org/10.64898/2026.06.19.26356105
+
 Dong, E., Saiyed, S., Nearchou, A., Okura, Y., & Gardner, L. M. (2025). Trends in county-level MMR vaccination coverage in children in the United States. *JAMA*. https://doi.org/10.1001/jama.2025.8952
 
+Gromis, A., & Faherty, L. J. (2026). School-entry vaccine exemptions in Maine before and after public law 154, 2018-2023. *Vaccine*, 128103.
+
 Johns Hopkins University Center for Systems Science and Engineering. (2026). *MMR_data* [Data set]. GitHub. https://github.com/CSSEGISandData/MMR_data
+
+Nyathi, S., Karpel, H. C., Sainani, K. L., Maldonado, Y., Hotez, P. J., Bendavid, E., & Lo, N. C. (2019). The 2016 California policy to eliminate nonmedical vaccine exemptions and changes in vaccine coverage: An empirical policy analysis. *PLOS Medicine*, *16*(12), e1002994. https://doi.org/10.1371/journal.pmed.1002994
+
+Richwine, C. J., Dor, A., & Moghtaderi, A. (2019). *Do stricter immunization laws improve coverage? Evidence from the repeal of non-medical exemptions for school mandated vaccines* (NBER Working Paper No. 25847). National Bureau of Economic Research. https://doi.org/10.3386/w25847
 
 </div>
 
