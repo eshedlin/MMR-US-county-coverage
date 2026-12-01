@@ -20,6 +20,8 @@ The main value of the project is the working method, not only the finding: desig
 - **No recovery:** the gap from 2019-20 widened every year (−0.7, −1.4, −2.0, −2.8, −3.0 points).
 - **The decline is not uniform:** state medians range from −9.0 points (Idaho) to 0 (Vermont), apart from Connecticut. Counties also differ within states, but measurement noise is of similar size, so single counties cannot be classified reliably.
 - **Connecticut:** none of its 8 counties was below 2019-20 in 2023-24 (median +1.65 points, vs −2.8 elsewhere over the same window). The rise starts in 2022-23, when exemptions for pre-kindergarten children expired. This is a descriptive single-state case, consistent with an effect of the law but not evidence of one.
+- **Who "rose"? Mostly small counties:** the counties classified as rising have half the median population of the others (11,841 vs about 25,000), and 43% have under 10,000 residents. Before COVID, one-year jumps were five times larger in counties under 10,000 than in counties over 250,000 (median 2.6 vs 0.5 points). Most of the apparent recovery is likely noise.
+- **The decline is not explained by county income, poverty, education or rurality:** within states, only the 2019-20 baseline is clearly associated with the change (−0.47 points per baseline point, 95% CI −0.64 to −0.30); all socioeconomic coefficients have confidence intervals that include zero (n = 1,422 counties, 21 states; Connecticut excluded, see Data).
 
 ![Median change by year](out/fig_year_path.png)
 
@@ -36,6 +38,7 @@ What this project adds is not a new finding but a reproducible check on open cou
 - **Source:** Johns Hopkins CSSE, [MMR_data](https://github.com/CSSEGISandData/MMR_data) repository. The data are not stored here because the source repository has no licence file; `get_data.py` downloads them.
 - **State selection:** only states that report 2-dose MMR for kindergarten at county level (30 states). Eight have no county with values in both 2019-20 and 2024-25, leaving 22.
 - **Problems found and handled:** starred values (different method) removed; 4-digit county FIPS codes fixed; Connecticut's county series ends in 2023-24; California's 2017-18 and 2018-19 values are not 2-dose MMR data (checked against the state health department's report) and were removed. Full list in `verification.md` (Hebrew).
+- **County characteristics:** USDA Economic Research Service county files (population 2023, median household income 2022, poverty ages 5 to 17 in 2023, share of adults with a bachelor's degree 2019-23, Rural-Urban Continuum Codes 2023; CC0). Connecticut's 8 counties do not match, because these files use Connecticut's new planning regions.
 
 ## Method
 
@@ -44,6 +47,8 @@ What this project adds is not a new finding but a reproducible check on open cou
 - **Checks:** leave one state out; alternative Colorado baseline; dropping states with documented reporting issues; state-weighted estimates; ending in 2023-24 for all states.
 - **Secondary analysis:** classifying counties into four trajectories (declined and not recovered, dipped and recovered, rose, stable). The shares depend heavily on the threshold (not recovered: 73% at a 1-point threshold, 51% at 3 points), so they are descriptive only.
 - **Connecticut:** baseline-adjusted comparison against each other state. Connecticut ranks first of 20 states, which is the strongest result this test can show (p = 0.05). No confidence interval is given, because none can be computed validly from a single treated state.
+
+- **County characteristics:** group medians, population-size bands, and a within-state linear model of the change (state fixed effects, standard errors clustered by state). Associational only; characteristics are from 2019-23, not matched year by year.
 
 ## Limitations
 
@@ -60,6 +65,8 @@ pip install -r requirements.txt
 python get_data.py data
 python analysis.py data out
 python make_figures.py out
+# county characteristics: first download the five USDA ERS CSV files into data/usda
+python covariates.py out/county_change.csv data/usda out
 ```
 
 ## Files
@@ -69,6 +76,7 @@ python make_figures.py out
 | `get_data.py` | Downloads the source data |
 | `analysis.py` | The full analysis, from raw data to result tables |
 | `make_figures.py` | The figures |
+| `covariates.py` | County characteristics of the change groups (USDA ERS data) |
 | `decisions.md` | Every decision, who made it and why (Hebrew) |
 | `verification.md` | Reproduction, two review rounds, correction log, what was not verified (Hebrew) |
 | `review_scripts/` | The reviewers' scripts, to reproduce the checks |
@@ -89,6 +97,10 @@ Johns Hopkins University Center for Systems Science and Engineering. (2026). *MM
 Nyathi, S., Karpel, H. C., Sainani, K. L., Maldonado, Y., Hotez, P. J., Bendavid, E., & Lo, N. C. (2019). The 2016 California policy to eliminate nonmedical vaccine exemptions and changes in vaccine coverage: An empirical policy analysis. *PLOS Medicine*, *16*(12), e1002994. https://doi.org/10.1371/journal.pmed.1002994
 
 Richwine, C. J., Dor, A., & Moghtaderi, A. (2019). *Do stricter immunization laws improve coverage? Evidence from the repeal of non-medical exemptions for school mandated vaccines* (NBER Working Paper No. 25847). National Bureau of Economic Research. https://doi.org/10.3386/w25847
+
+U.S. Department of Agriculture, Economic Research Service. (n.d.). *County-level data sets* [Data set]. Retrieved December 1, 2026, from https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data
+
+U.S. Department of Agriculture, Economic Research Service. (n.d.). *Rural-urban continuum codes* [Data set]. Retrieved December 1, 2026, from https://www.ers.usda.gov/data-products/rural-urban-continuum-codes
 
 ## License
 
